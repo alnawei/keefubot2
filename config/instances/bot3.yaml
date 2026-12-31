@@ -1,0 +1,41 @@
+# Bot3 运行实例配置（对应 tgdomo.com / @DomoFaKaBot 业务插件）
+# 注意：禁止在本文件中配置过滤规则，所有过滤规则由 config/common/filters.yaml 统一管理。
+
+id: bot3
+app_name: interactive-bot-3
+plugin: bot3
+enabled: true
+
+token_env: BOT3_TOKEN
+
+# 独立后台管理群（与 Bot1 / Bot2 严格区分）
+admin_group_id: -1001000000003
+admin_user_ids: [1281631753]
+
+support_contact: "@QS00008"
+
+welcome_message: |
+  👋 欢迎咨询！为了更高效地解决您的问题：
+  ━━━━━━━━━━━━━━
+  ⚠️ <b>温馨提示：</b>
+
+  请直接发送 <b>订单号</b> 和 <b>订单截图</b>
+  <i>(很多问题在商品描述、官网公告中已有详细说明)</i>
+
+  官网链接：https://tgdomo.com
+
+captcha_success_message: |
+  👋 恭喜通过人机验证！请重新发送下您的问题：
+  ━━━━━━━━━━━━━━
+  为了更高效地解决您的问题
+  请直接发送 <b>订单号</b> 和 <b>订单截图</b>
+  ━━━━━━━━━━━━━━
+  ⚠️ <b>【售后必读】</b>
+  <i>(很多问题在商品描述、官网公告中已有详细说明)</i>
+  ━━━━━━━━━━━━━━
+
+delete_topic_as_forever_ban: false
+delete_user_message_on_clear_cmd: true
+
+# 可配置的自定义自动回复规则（用法参考 config/instances/bot1.yaml 注释）
+auto_replies: []

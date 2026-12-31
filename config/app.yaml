@@ -1,0 +1,30 @@
+# 全局运行时配置
+app:
+  name: keefufuboot
+  data_root: ./data
+  lock_file: ./data/.keefufuboot.lock
+  env_file: ./.env
+  # 启动时加载的 Bot 实例 ID 列表（对应 config/instances/<id>.yaml）
+  enabled_instances:
+    - bot1
+    - bot2
+    - bot3
+
+logging:
+  level: INFO
+  log_dir: ./logs
+  file_name: keefufuboot.log
+  backup_days: 14
+  console_enabled: true
+
+queue:
+  poll_timeout: 25
+  lease_seconds: 300
+  idle_poll_seconds: 2.0
+  drain_timeout_seconds: 15.0
+
+lifecycle:
+  shutdown_timeout_seconds: 25.0
+  max_consecutive_restarts: 5
+  restart_base_delay_seconds: 3.0
+  restart_max_delay_seconds: 60.0

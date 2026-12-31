@@ -1,0 +1,52 @@
+# Bot1 运行实例配置（对应原 main1 业务插件）
+# 注意：禁止在本文件中配置过滤规则，所有过滤规则由 config/common/filters.yaml 统一管理。
+
+id: bot1
+app_name: interactive-bot-1
+plugin: bot1
+enabled: true
+
+# 从 .env 中读取 Token 的环境变量名
+token_env: BOT1_TOKEN
+
+# 独立后台管理群（每个 Bot 必须拥有唯一且不同的管理群 ID）
+admin_group_id: -1001000000001
+admin_user_ids: [1281631753]
+
+support_contact: "@QS00008"
+
+welcome_message: |
+  你好，我是阿伟（ @QS00008 ）。
+  请问有什么可以帮助你的吗？
+
+captcha_success_message: |
+  欢迎咨询，
+  如有问题请一次说清。
+
+# 话题与清理开关
+delete_topic_as_forever_ban: false
+delete_user_message_on_clear_cmd: true
+
+# 可配置的自定义自动回复规则（留空不生效；填写后重启 kefubot 生效）
+# match 支持:
+#   - exact    : 客户发送内容完全一致时触发（不区分大小写）
+#   - contains : 客户消息包含任意触发词时触发（不区分大小写）
+# forward_to_admin: false 表示自动回复后不转发管理群；true 表示回复后仍转发给人工客服
+# 示例：
+# auto_replies:
+#   - enabled: true
+#     match: exact
+#     triggers: ["收款地址", "TRC20"]
+#     reply_html: |
+#       <b>USDT (TRC20) 收款地址：</b>
+#       <code>请填写你的地址</code>
+#     forward_to_admin: false
+#   - enabled: true
+#     match: contains
+#     triggers: ["教程", "怎么用"]
+#     reply_html: "<b>📖 使用教程：</b>请点击下方按钮查看。"
+#     buttons:
+#       - text: "👉 查看使用教程"
+#         url: "https://t.me/你的频道"
+#     forward_to_admin: false
+auto_replies: []

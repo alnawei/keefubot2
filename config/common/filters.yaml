@@ -1,0 +1,119 @@
+# 全局统一过滤规则配置（唯一一份，所有 Bot 实例强制共享）
+# 修改本文件后，Bot1 / Bot2 / Bot3 及未来新增 Bot 全部自动同步生效。
+# 严禁在 config/instances/*.yaml 中定义或覆盖过滤规则。
+
+blacklist:
+  enabled: true
+  blocked_user_ids: []
+
+media_type_filter:
+  # 全局拦截贴纸/GIF动图/骰子广告（不影响正常照片截图、文件、视频）
+  enabled: true
+  blocked_types:
+    - sticker
+    - animation
+    - dice
+  action: silent_drop
+  reply_html: "🤖 客服暂不支持表情包/动图，请直接发送文字或图片截图说明问题。"
+
+ad_filter:
+  enabled: true
+  scopes:
+    - text
+    - caption
+  block_media_group: true
+  action: silent_drop
+  auto_ban_on_match: true
+  exact_words: []
+  contains_words:
+    - "快搜百万"
+    - "锁定低价"
+    - "退订广告"
+    - "瞬搜"
+    - "jisou"
+    - "shunsou"
+    - "搜索推广"
+    - "广告代理"
+    - "轮播广告位"
+    - "关键词搜索量"
+    - "查关键词"
+    - "看广告位"
+    - "投放协助"
+    - "一对一投放"
+    - "极搜"
+    - "蚂蚁搜索"
+    - "antseek"
+    - "蚂蚁官方"
+    - "黄金广告位"
+    - "广告代发"
+    - "代发引流"
+    - "广告投流"
+    - "供需频道"
+    - "供需信息发布"
+    - "拉新赚钱"
+    - "精准推送"
+    - "超级引擎"
+    - "重返中文圈"
+  regex_patterns:
+    - "(?:极搜|快搜|瞬搜|神搜|搜群).{0,10}(?:广告|推广|招商|代理)"
+    - "(?:广告位|投放).{0,12}(?:报价|招商|价格|优惠)"
+    - "t\\.me/(?:shunsou|jisou|kuaisou)[a-z0-9_]*bot\\?start="
+    - "https?://t\\.me/\\+[A-Za-z0-9_-]{8,}"
+    - "https?://t\\.me/(?!AWei88bot|AlinVPNbot|DomoFaKaBot|TGdaili12|JiedianSsr)[A-Za-z0-9_]+\\?start="
+
+sensitive_word:
+  enabled: true
+  scopes:
+    - text
+    - caption
+  block_media_group: true
+  action: silent_drop
+  exact_words: []
+  contains_words: []
+  regex_patterns: []
+
+spam_filter:
+  enabled: true
+  block_media_group: true
+  action: silent_drop
+  max_repeat_count: 3
+  repeat_window_seconds: 60
+  max_text_length: 0
+
+greeting_guard:
+  enabled: true
+  scopes:
+    - text
+  action: reply_and_drop
+  exact_words:
+    - "1"
+    - "你好"
+    - "在吗"
+    - "有人吗"
+    - "客服"
+    - "hi"
+    - "人工"
+    - "人工客服"
+    - "hello"
+  reply_html: |
+    🤖 <b>系统提示：</b>
+
+    为了节约您的时间，请<b>直接详细说明您的问题</b>，或发送<b>订单截图</b>。
+
+rate_limit:
+  enabled: true
+  interval_seconds: 5
+  exempt_same_media_group: true
+  reply_html: "请不要频繁发送消息。"
+
+captcha:
+  # 人机验证：已启用算术题按钮模式 + 扣留首条消息通过后自动补发
+  enabled: true
+  mode: math
+  max_attempts: 3
+  mute_seconds: 60
+  auto_delete_seconds: 300
+  prompt_ttl_seconds: 300
+  hold_max_messages: 5
+  hold_ttl_seconds: 86400
+  imgs_dir: ./assets/imgs

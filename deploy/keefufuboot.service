@@ -1,0 +1,23 @@
+[Unit]
+Description=keefufuboot Unified Multi-Bot Customer Support Service (Bot1 + Bot2 + Bot3)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/keefufuboot
+# Pre-flight validation: abort start cleanly if YAML/.env/uniqueness check fails
+ExecStartPre=/opt/keefufuboot/.venv/bin/python /opt/keefufuboot/main.py --check-config
+ExecStart=/opt/keefufuboot/.venv/bin/python /opt/keefufuboot/main.py
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+StandardOutput=journal
+StandardError=journal
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
